@@ -30,7 +30,7 @@ const ecoleModel = {
         const { nom } = data;
 
         const [result] = await db.execute(`
-            INSERT INTO oeuvres (nom)
+            INSERT INTO ecoles (nom)
             VALUES (?)
         `, [nom]);
 
@@ -46,7 +46,7 @@ const ecoleModel = {
         const { nom } = data;
 
         const [result] = await db.execute(`
-            UPDATE oeuvres 
+            UPDATE ecoles 
             SET nom = ?
             WHERE id = ?
         `, [nom, id]);
