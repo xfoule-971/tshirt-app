@@ -12,8 +12,8 @@ const logoModel = {
                 l.*,
                 e.nom AS ecole_nom
             FROM logos l
-            WHERE actif = 1
             LEFT JOIN ecoles e ON l.ecole_id = e.id
+            WHERE l.actif = 1
             ORDER BY l.id DESC
         `);
 
@@ -31,9 +31,9 @@ const logoModel = {
                 l.*,
                 e.nom AS ecole_nom
             FROM logos l
-            WHERE actif = 1
             LEFT JOIN ecoles e ON l.ecole_id = e.id
             WHERE l.id = ?
+            AND l.actif = 1
         `, [id]);
 
         return rows[0] || null;
@@ -49,8 +49,8 @@ const logoModel = {
 
         const [result] = await db.execute(`
             INSERT INTO logos 
-            (nom, image, ecole_id)
-            VALUES (?, ?, ?)
+            (nom, image, ecole_id, actif)
+            VALUES (?, ?, ?, 1)
         `, [nom, image, ecole_id]);
 
         return result.insertId;
@@ -62,13 +62,13 @@ const logoModel = {
      */
     update: async (id, data) => {
 
-        const { nom, image, ecole_id } = data;
+        const { nom, image, ecole_id, actif } = data;
 
         const [result] = await db.execute(`
             UPDATE logos 
-            SET nom = ?, image = ?, ecole_id = ?
+            SET nom = ?, image = ?, ecole_id = ?, actif= ?
             WHERE id = ?
-        `, [nom, image, ecole_id, id]);
+        `, [nom, image, ecole_id, actif,id]);
 
         return result;
     },
@@ -79,7 +79,8 @@ const logoModel = {
     delete: async (id) => {
 
         const [result] = await db.execute(`
-            DELETE FROM logos WHERE id = ?
+            UPDATE logos SET actif = 0
+            WHERE id = ?
         `, [id]);
         
         return result;
