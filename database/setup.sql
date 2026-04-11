@@ -21,7 +21,8 @@ CREATE TABLE IF NOT EXISTS ecoles (
 CREATE TABLE IF NOT EXISTS clients (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100),
-    telephone VARCHAR(20)
+    telephone VARCHAR(20),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- PRODUITS
@@ -77,7 +78,7 @@ CREATE TABLE commande_items (
 -- ==========================================================
 
 CREATE USER IF NOT EXISTS 'bacchus971'@'localhost' IDENTIFIED BY 'adminpetitbourg';
-GRANT SELECT, INSERT, UPDATE, DELETE ON `tshirt_app`.* TO 'bacchus'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON `tshirt_app`.* TO 'bacchus971'@'localhost';
 FLUSH PRIVILEGES;
 
 -- ==========================================================
