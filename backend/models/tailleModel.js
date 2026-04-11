@@ -6,45 +6,39 @@ const tailleModel = {
      * Toutes les tailles
      */
     getAll: async () => {
-
-        const [rows] = await db.execute(`SELECT * FROM tailles`);
+        const [rows] = await db.execute(`
+            SELECT * FROM tailles
+        `);
         return rows;
-
     },
 
     /**
-     * Une école par son ID
+     * Une taille
      */
     getById: async (id) => {
+        const [rows] = await db.execute(`
+            SELECT * FROM tailles WHERE id = ?
+        `, [id]);
 
-        const [rows] = await db.execute(`SELECT * FROM tailles`, [id]);
         return rows[0] || null;
-
     },
 
     /**
-     * Ajouter une école (Admin)
+     * Création
      */
-    insert: async (data) => {
-
-        const { nom, prix_supplement } = data;
-
+    insert: async ({ nom, prix_supplement }) => {
         const [result] = await db.execute(`
             INSERT INTO tailles (nom, prix_supplement)
             VALUES (?, ?)
         `, [nom, prix_supplement]);
 
         return result.insertId;
-
     },
 
     /**
-     * Modifier une œuvre (Admin)
+     * Mise à jour
      */
-    update: async (id, data) => {
-
-        const { nom, prix_supplement } = data;
-
+    update: async (id, { nom, prix_supplement }) => {
         const [result] = await db.execute(`
             UPDATE tailles 
             SET nom = ?, prix_supplement = ?
@@ -55,14 +49,13 @@ const tailleModel = {
     },
 
     /**
-     * Supprimer une école (Admin)
+     * Suppression
      */
     delete: async (id) => {
-
         const [result] = await db.execute(`
             DELETE FROM tailles WHERE id = ?
         `, [id]);
-        
+
         return result;
     }
 };

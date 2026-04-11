@@ -6,63 +6,54 @@ const ecoleModel = {
      * Toutes les écoles
      */
     getAll: async () => {
-
-        const [rows] = await db.execute(`SELECT * FROM ecoles WHERE actif = 1`);
+        const [rows] = await db.execute(`
+            SELECT * FROM ecoles WHERE actif = 1
+        `);
         return rows;
-
     },
 
     /**
-     * Une école par son ID
+     * Une école
      */
     getById: async (id) => {
+        const [rows] = await db.execute(`
+            SELECT * FROM ecoles 
+            WHERE id = ? AND actif = 1
+        `, [id]);
 
-        const [rows] = await db.execute(`SELECT * FROM ecoles WHERE actif = 1`, [id]);
         return rows[0] || null;
-
     },
 
     /**
-     * Ajouter une école (Admin)
+     * Création
      */
-    insert: async (data) => {
-
-        const { nom } = data;
-
+    insert: async ({ nom }) => {
         const [result] = await db.execute(`
-            INSERT INTO ecoles (nom)
-            VALUES (?)
+            INSERT INTO ecoles (nom) VALUES (?)
         `, [nom]);
 
         return result.insertId;
-
     },
 
     /**
-     * Modifier une œuvre (Admin)
+     * Mise à jour
      */
-    update: async (id, data) => {
-
-        const { nom } = data;
-
+    update: async (id, { nom }) => {
         const [result] = await db.execute(`
-            UPDATE ecoles 
-            SET nom = ?
-            WHERE id = ?
+            UPDATE ecoles SET nom = ? WHERE id = ?
         `, [nom, id]);
 
         return result;
     },
 
     /**
-     * Supprimer une école (Admin)
+     * Supression
      */
     delete: async (id) => {
-
         const [result] = await db.execute(`
-            DELETE FROM ecoles WHERE id = ?
+            UPDATE ecoles SET actif = 0 WHERE id = ?
         `, [id]);
-        
+
         return result;
     }
 };

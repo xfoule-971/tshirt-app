@@ -3,7 +3,7 @@ const db = require("../config/db");
 const commandeModel = {
 
     /**
-     * Toutes les commandes (avec jointure client)
+     * Toutes les commandes
      */
     getAll: async () => {
         const [rows] = await db.execute(`
@@ -19,7 +19,7 @@ const commandeModel = {
     },
 
     /**
-     * Une commande par ID
+     * Une commande
      */
     getById: async (id) => {
         const [rows] = await db.execute(`
@@ -31,29 +31,30 @@ const commandeModel = {
             LEFT JOIN clients cli ON com.client_id = cli.id
             WHERE com.id = ?
         `, [id]);
+
         return rows[0] || null;
     },
 
     /**
-     * Créer une commande (Formulaire)
+     * Création
      */
     insert: async (data) => {
         const { client_id, total, statut } = data;
-        [span_1](start_span)// Le statut prend 'en_attente' par défaut
+
         const [result] = await db.execute(`
-            INSERT INTO commandes 
-            (client_id, total, statut)
+            INSERT INTO commandes (client_id, total, statut)
             VALUES (?, ?, ?)
-        `, [client_id, total, statut || 'en_attente']);
+        `, [client_id, total, statut || "en_attente"]);
 
         return result.insertId;
     },
 
     /**
-     * Modifier une commande (Admin)
+     * Mise à jour
      */
     update: async (id, data) => {
         const { statut, total, client_id } = data;
+
         const [result] = await db.execute(`
             UPDATE commandes 
             SET statut = ?, total = ?, client_id = ?
@@ -64,13 +65,13 @@ const commandeModel = {
     },
 
     /**
-     * Supprimer une commande (Admin)
+     * Suppression
      */
     delete: async (id) => {
         const [result] = await db.execute(`
             DELETE FROM commandes WHERE id = ?
         `, [id]);
-        
+
         return result;
     }
 };

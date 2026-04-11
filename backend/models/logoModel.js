@@ -3,10 +3,9 @@ const db = require("../config/db");
 const logoModel = {
 
     /**
-     * Toutes les logos (avec jointure ecole)
+     * Toutes les logos
      */
     getAll: async () => {
-
         const [rows] = await db.execute(`
             SELECT 
                 l.*,
@@ -16,73 +15,58 @@ const logoModel = {
             WHERE l.actif = 1
             ORDER BY l.id DESC
         `);
-
         return rows;
-
     },
 
     /**
-     * Un logo par ID
+     * Un logo
      */
     getById: async (id) => {
-
         const [rows] = await db.execute(`
             SELECT 
                 l.*,
                 e.nom AS ecole_nom
             FROM logos l
             LEFT JOIN ecoles e ON l.ecole_id = e.id
-            WHERE l.id = ?
-            AND l.actif = 1
+            WHERE l.id = ? AND l.actif = 1
         `, [id]);
 
         return rows[0] || null;
-
     },
 
     /**
-     * Ajouter un logo (Admin)
+     * Création
      */
-    insert: async (data) => {
-
-        const { nom, image, ecole_id } = data;
-
+    insert: async ({ nom, image, ecole_id }) => {
         const [result] = await db.execute(`
-            INSERT INTO logos 
-            (nom, image, ecole_id, actif)
+            INSERT INTO logos (nom, image, ecole_id, actif)
             VALUES (?, ?, ?, 1)
         `, [nom, image, ecole_id]);
 
         return result.insertId;
-
     },
 
     /**
-     * Modifier une œuvre (Admin)
+     * Mise à jour
      */
-    update: async (id, data) => {
-
-        const { nom, image, ecole_id, actif } = data;
-
+    update: async (id, { nom, image, ecole_id, actif }) => {
         const [result] = await db.execute(`
             UPDATE logos 
-            SET nom = ?, image = ?, ecole_id = ?, actif= ?
+            SET nom = ?, image = ?, ecole_id = ?, actif = ?
             WHERE id = ?
-        `, [nom, image, ecole_id, actif,id]);
+        `, [nom, image, ecole_id, actif, id]);
 
         return result;
     },
 
     /**
-     * Supprimer une œuvre (Admin)
+     * Suppression
      */
     delete: async (id) => {
-
         const [result] = await db.execute(`
-            UPDATE logos SET actif = 0
-            WHERE id = ?
+            UPDATE logos SET actif = 0 WHERE id = ?
         `, [id]);
-        
+
         return result;
     }
 };
