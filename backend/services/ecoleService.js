@@ -1,6 +1,6 @@
 // src/services/public/ecoleService.js
 
-const ecoleModel = require("../../models/ecoleModel");
+const ecoleModel = require("../models/ecoleModel");
 
 const ecoleService = {
 

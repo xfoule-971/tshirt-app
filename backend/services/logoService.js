@@ -1,6 +1,6 @@
 // src/services/public/logoService.js
 
-const logoModel = require("../../models/logoModel");
+const logoModel = require("../models/logoModel");
 
 const logoService = {
 

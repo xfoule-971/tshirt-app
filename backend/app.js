@@ -4,8 +4,6 @@ const express = require("express");
 const helmet = require("helmet");
 const cors = require("cors");
 const path = require("path");
-const swaggerUi = require("swagger-ui-express");
-const swaggerSpec = require("./swagger");
 
 // ROUTES
 const authRoutes = require("./routes/authRoutes");

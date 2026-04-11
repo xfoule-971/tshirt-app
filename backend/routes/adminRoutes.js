@@ -75,8 +75,8 @@ router.put(
 );
 
 router.delete(
-    auth,
     "/ecoles/:id",
+    auth,
     adminController.deleteEcole
 );
 

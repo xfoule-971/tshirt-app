@@ -1,6 +1,6 @@
 // src/services/public/produitService.js
 
-const produitModel = require("../../models/produitModel");
+const produitModel = require("../models/produitModel");
 
 const produitService = {
 

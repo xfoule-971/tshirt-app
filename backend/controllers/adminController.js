@@ -5,7 +5,7 @@ const adminService = require("../services/adminService");
 const adminController = {
 
     // =========================
-    // 👕 PRODUITS
+    //  PRODUITS
     // =========================
 
     createProduit: async (req, res) => {
@@ -54,7 +54,7 @@ const adminController = {
     },
 
     // =========================
-    // 🏫 ECOLES
+    //  ECOLES
     // =========================
 
     createEcole: async (req, res) => {
@@ -100,7 +100,7 @@ const adminController = {
     },
 
     // =========================
-    // 🖼️ LOGOS
+    //  LOGOS
     // =========================
 
     createLogo: async (req, res) => {
@@ -146,7 +146,7 @@ const adminController = {
     },
 
     // =========================
-    // 📏 TAILLES
+    //  TAILLES
     // =========================
 
     createTaille: async (req, res) => {
@@ -192,7 +192,7 @@ const adminController = {
     },
 
     // =========================
-    // 🛒 COMMANDES
+    //  COMMANDES
     // =========================
 
     getCommandes: async (req, res) => {

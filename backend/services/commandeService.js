@@ -1,10 +1,10 @@
 // src/services/public/commandeService.js
 
-const db = require("../../config/db");
+const db = require("../config/db");
 
-const commandeModel = require("../../models/commandeModel");
-const commandeItemModel = require("../../models/commandeItemModel");
-const clientService = require("../clientService");
+const commandeModel = require("../models/commandeModel");
+const commandeItemModel = require("../models/commandeItemModel");
+const clientService = require("../services/clientService");
 
 const commandeService = {
 

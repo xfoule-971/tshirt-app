@@ -4,11 +4,11 @@ const express = require("express");
 const router = express.Router();
 
 // Controllers
-const produitController = require("../controllers/public/produitController");
-const ecoleController = require("../controllers/public/ecoleController");
-const logoController = require("../controllers/public/logoController");
-const tailleController = require("../controllers/public/tailleController");
-const commandeController = require("../controllers/public/commandeController");
+const produitController = require("../controllers/produitController");
+const ecoleController = require("../controllers/ecoleController");
+const logoController = require("../controllers/logoController");
+const tailleController = require("../controllers/tailleController");
+const commandeController = require("../controllers/commandeController");
 
 // Validators
 const commandeCreateValidator = require("../validators/commandeValidator").create;

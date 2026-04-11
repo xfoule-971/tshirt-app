@@ -1,6 +1,4 @@
-// src/controllers/public/produitController.js
-
-const produitService = require("../services/produitService");
+const produitService = require("../services/produiService");
 
 const produitController = {
 

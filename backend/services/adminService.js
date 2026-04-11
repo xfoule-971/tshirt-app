@@ -5,7 +5,7 @@ const db = require("../config/db");
 const adminService = {
 
     // =========================
-    // 👕 PRODUITS
+    //  PRODUITS
     // =========================
 
     createProduit: async ({ nom, prix_base, image }) => {
@@ -49,7 +49,7 @@ const adminService = {
     },
 
     // =========================
-    // 🏫 ECOLES
+    //  ECOLES
     // =========================
 
     createEcole: async ({ nom }) => {
@@ -83,7 +83,7 @@ const adminService = {
     },
 
     // =========================
-    // 🖼️ LOGOS
+    //  LOGOS
     // =========================
 
     createLogo: async ({ nom, image, ecole_id }) => {
@@ -121,7 +121,7 @@ const adminService = {
     },
 
     // =========================
-    // 📏 TAILLES
+    //  TAILLES
     // =========================
 
     createTaille: async ({ nom, prix_supplement }) => {
@@ -154,7 +154,7 @@ const adminService = {
     },
 
     // =========================
-    // 🛒 COMMANDES
+    //  COMMANDES
     // =========================
 
     /**

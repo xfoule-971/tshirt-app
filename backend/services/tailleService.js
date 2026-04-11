@@ -1,6 +1,6 @@
 // src/services/public/tailleService.js
 
-const tailleModel = require("../../models/tailleModel");
+const tailleModel = require("../models/tailleModel");
 
 const tailleService = {
 
