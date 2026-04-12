@@ -19,6 +19,37 @@ const logoModel = {
     },
 
     /**
+     * Toutes les logos des écoles actives
+     */
+    getAllActifs: async () => {
+        const [rows] = await db.execute(`
+            SELECT 
+                l.*,
+                e.nom AS ecole_nom
+            FROM logos l
+            JOIN ecoles e ON l.ecole_id = e.id
+            WHERE l.actif = 1
+        `);
+        return rows;
+    },
+
+    /**
+     * Un logo par l'ID de l'école (Celle qui manquait)
+     */
+    getByEcole: async (ecole_id) => {
+        const [rows] = await db.execute(`
+            SELECT 
+                l.*,
+                e.nom AS ecole_nom
+            FROM logos l
+            LEFT JOIN ecoles e ON l.ecole_id = e.id
+            WHERE l.ecole_id = ? AND l.actif = 1
+        `, [ecole_id]);
+
+        return rows[0] || null;
+    },
+
+    /**
      * Un logo
      */
     getById: async (id) => {

@@ -32,6 +32,7 @@ router.get("/ecoles", ecoleController.getAll);
 //  LOGOS
 // =========================
 
+router.get("/logos", logoController.getAll);
 router.get("/logos/:ecole_id", logoController.getByEcole);
 
 // =========================

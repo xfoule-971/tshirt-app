@@ -1,8 +1,12 @@
-// src/services/public/logoService.js
-
 const logoModel = require("../models/logoModel");
 
 const logoService = {
+
+    getAll: async () => {
+
+        return await logoModel.getAllActifs();
+
+    },
 
     /**
      * Logos par école
