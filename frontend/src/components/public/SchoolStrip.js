@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { API_URL } from "../services/config";
+import { API_URL } from "../../services/config";
 
 const SchoolStrip = () => {
 

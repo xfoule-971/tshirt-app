@@ -1,6 +1,6 @@
-import HeroCard from "../components/HeroCard";
-import ContactInfo from "../components/ContactInfo";
-import ContactForm from "../components/ContactForm";
+import HeroCard from "../../components/public/HeroCard";
+import ContactInfo from "../../components/public/ContactInfo";
+import ContactForm from "../../components/public/ContactForm";
 
 const Contact = () => {
 

@@ -1,15 +1,15 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { API_URL } from "../services/config";
+import { API_URL } from "../../services/config";
 
-import HeroCard from "../components/HeroCard";
-import ProductSelector from "../components/commande/ProductSelector";
-import LogoSelector from "../components/commande/LogoSelector"; 
-import SizeSelector from "../components/commande/SizeSelector";
-import QuantitySelector from "../components/commande/QuantitySelector";
-import CustomerForm from "../components/commande/CustomerForm";
-import PriceSummary from "../components/commande/PriceSummary";
-import SubmitButton from "../components/commande/SubmitButton";
+import HeroCard from "../../components/public/HeroCard";
+import ProductSelector from "../../components/commande/ProductSelector";
+import LogoSelector from "../../components/commande/LogoSelector"; 
+import SizeSelector from "../../components/commande/SizeSelector";
+import QuantitySelector from "../../components/commande/QuantitySelector";
+import CustomerForm from "../../components/commande/CustomerForm";
+import PriceSummary from "../../components/commande/PriceSummary";
+import SubmitButton from "../../components/commande/SubmitButton";
 
 const Commande = () => {
     // On récupère l'id de l'école depuis l'URL si présent (/commande/5)

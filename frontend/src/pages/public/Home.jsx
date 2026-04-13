@@ -1,7 +1,7 @@
-import FaqCard from "../components/FaqCard";
-import FeatureCard from "../components/FeatureCard";
-import HeroCard from "../components/HeroCard";
-import SchoolStrip from "../components/SchoolStrip";
+import FaqCard from "../../components/public/FaqCard";
+import FeatureCard from "../../components/public/FeatureCard";
+import HeroCard from "../../components/public/HeroCard";
+import SchoolStrip from "../../components/public/SchoolStrip";
 
 const Home = () => {
 

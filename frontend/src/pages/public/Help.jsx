@@ -1,6 +1,5 @@
-import HeroCard from "../components/HeroCard";
-
-import FaqCard from "../components/FaqCard";
+import HeroCard from "../../components/public/HeroCard";
+import FaqCard from "../../components/public/FaqCard";
 
 const Help = () => {
 

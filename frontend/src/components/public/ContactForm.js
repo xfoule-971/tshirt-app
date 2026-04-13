@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
-import { API_URL } from "../services/config";
+import { API_URL } from "../../services/config";
 
 const ContactForm = () => {
 

@@ -1,5 +1,3 @@
-// src/components/FeatureCard.js
-
 import { Zap, Shirt, Factory } from "lucide-react";
 
 const FeatureCard = () => {

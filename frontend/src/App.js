@@ -1,12 +1,12 @@
 import { Routes, Route } from "react-router-dom";
 
-import Navigation from "./components/Navigation";
-import Footer from "./components/Footer";
+import Navigation from "./components/public/Navigation";
+import Footer from "./components/public/Footer";
 
-import Home from "./pages/Home";
-import Commande from "./pages/Commande";
-import Help from "./pages/Help";
-import Contact from "./pages/Contact";
+import Home from "./pages/public/Home";
+import Commande from "./pages/public/Commande";
+import Help from "./pages/public/Help";
+import Contact from "./pages/public/Contact";
 
 import AdminLogin from "./pages/admin/AdminLogin"
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -14,12 +14,13 @@ import AdminProducts from "./pages/admin/AdminProducts";
 import AdminEcole from "./pages/admin/AdminEcole";
 import AdminLogos from "./pages/admin/AdminLogos";
 import AdminTaille from "./pages/admin/AdminTaille";
+import AdminCommande from "./pages/admin/AdminCommande";
 
-import Error from "./pages/Error";
+import Error from "./pages/public/Error";
 
-import Mentions from "./pages/Mentions";
-import Confidence from "./pages/Confidence";
-import Cookies from "./pages/Cookies";
+import Mentions from "./pages/public/Mentions";
+import Confidence from "./pages/public/Confidence";
+import Cookies from "./pages/public/Cookies";
 
 const App = () => {
 
@@ -44,6 +45,7 @@ const App = () => {
                 <Route path="/admin/ecoles" element={<AdminEcole />}/>
                 <Route path="/admin/logos" element={<AdminLogos />}/>
                 <Route path="/admin/tailles" element={<AdminTaille />}/>
+                <Route path="/admin/commandes" element={<AdminCommande />}/>
 
                 {/* Erreur système */}
                 <Route path="*" element={<Error />} />

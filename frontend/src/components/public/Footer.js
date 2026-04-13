@@ -10,7 +10,7 @@ import {
 
 } from "react-icons/fa";
 import { AiOutlineCopyright } from "react-icons/ai";
-import Logo from "../assets/icons/logo.jpg";
+import Logo from "../../assets/icons/logo.jpg";
 
 const Footer = () => {
 
