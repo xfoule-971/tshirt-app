@@ -11,6 +11,7 @@ import Contact from "./pages/Contact";
 import AdminLogin from "./pages/admin/AdminLogin"
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminProducts from "./pages/admin/AdminProducts";
+import AdminEcole from "./pages/admin/AdminEcole";
 
 import Error from "./pages/Error";
 
@@ -38,6 +39,7 @@ const App = () => {
                 <Route path="/admin/login" element={<AdminLogin />}/>
                 <Route path="/admin/dashboard" element={<AdminDashboard />}/>
                 <Route path="/admin/produits" element={<AdminProducts />}/>
+                <Route path="/admin/ecoles" element={<AdminEcole />}/>
 
                 {/* Erreur système */}
                 <Route path="*" element={<Error />} />
