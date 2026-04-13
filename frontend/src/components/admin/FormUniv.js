@@ -6,6 +6,7 @@ const FormUniv = ({ endpoint, fields, onSuccess, withImage = false }) => {
     const initForm = () => {
         const initial = {};
         fields.forEach(f => {
+            // Pour le placeholder number, on initialise à vide "" plutôt qu'à 0
             initial[f.name] = f.defaultValue ?? "";
         });
         return initial;
@@ -18,18 +19,12 @@ const FormUniv = ({ endpoint, fields, onSuccess, withImage = false }) => {
 
     const fileRef = useRef();
 
-    /**
-     * CLEAN PREVIEW MEMORY
-     */
     useEffect(() => {
         return () => {
             if (preview) URL.revokeObjectURL(preview);
         };
     }, [preview]);
 
-    /**
-     * INPUT CHANGE
-     */
     const handleChange = (e) => {
         const { name, value } = e.target;
         setForm(prev => ({
@@ -38,32 +33,20 @@ const FormUniv = ({ endpoint, fields, onSuccess, withImage = false }) => {
         }));
     };
 
-    /**
-     * IMAGE
-     */
     const handleImage = (e) => {
         const file = e.target.files[0];
         if (!file) return;
-
         setImage(file);
         setPreview(URL.createObjectURL(file));
     };
 
-    /**
-     * RESET
-     */
     const resetForm = () => {
         setForm(initForm());
         setImage(null);
         setPreview(null);
-        if (fileRef.current) {
-            fileRef.current.value = "";
-        }
+        if (fileRef.current) fileRef.current.value = "";
     };
 
-    /**
-     * SUBMIT
-     */
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
@@ -77,18 +60,13 @@ const FormUniv = ({ endpoint, fields, onSuccess, withImage = false }) => {
                 Object.keys(form).forEach(key => {
                     formData.append(key, form[key]);
                 });
-                if (image) {
-                    formData.append("image", image);
-                }
+                if (image) formData.append("image", image);
 
                 res = await fetch(`${API_URL}${endpoint}`, {
                     method: "POST",
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    },
+                    headers: { Authorization: `Bearer ${token}` },
                     body: formData
                 });
-
             } else {
                 res = await fetch(`${API_URL}${endpoint}`, {
                     method: "POST",
@@ -101,17 +79,12 @@ const FormUniv = ({ endpoint, fields, onSuccess, withImage = false }) => {
             }
 
             const result = await res.json();
-
-            if (!res.ok) {
-                throw new Error(result.message || "Erreur serveur");
-            }
+            if (!res.ok) throw new Error(result.message || "Erreur serveur");
 
             alert("Ajout réussi");
             resetForm();
             onSuccess();
-
         } catch (err) {
-            console.error(err);
             alert(err.message || "Erreur serveur");
         } finally {
             setLoading(false);
@@ -129,7 +102,6 @@ const FormUniv = ({ endpoint, fields, onSuccess, withImage = false }) => {
             <form onSubmit={handleSubmit}>
                 {fields.map((f, i) => (
                     <div key={i} className="mb-3">
-                        {/* On utilise une ternaire pour choisir entre SELECT ou INPUT classique */}
                         {f.type === "select" ? (
                             <select
                                 name={f.name}
@@ -138,7 +110,9 @@ const FormUniv = ({ endpoint, fields, onSuccess, withImage = false }) => {
                                 onChange={handleChange}
                                 required={f.required}
                             >
-                                <option value="">{f.placeholder || "Choisir..."}</option>
+                                <option value="" disabled hidden>
+                                    {f.placeholder || "Choisir..."}
+                                </option>
                                 {f.options && f.options.map(opt => (
                                     <option key={opt.value} value={opt.value}>
                                         {opt.label}
@@ -149,7 +123,7 @@ const FormUniv = ({ endpoint, fields, onSuccess, withImage = false }) => {
                             <input
                                 type={f.type || "text"}
                                 name={f.name}
-                                placeholder={f.placeholder}
+                                placeholder={f.placeholder} // S'affichera car form[f.name] est "" au début
                                 className="form-control"
                                 value={form[f.name] ?? ""}
                                 onChange={handleChange}
@@ -181,10 +155,7 @@ const FormUniv = ({ endpoint, fields, onSuccess, withImage = false }) => {
                     </div>
                 )}
 
-                <button
-                    className="btn btn-success w-100 text-light fw-bold"
-                    disabled={loading}
-                >
+                <button className="btn btn-success w-100 text-light fw-bold" disabled={loading}>
                     {loading ? "Envoi..." : "Ajouter"}
                 </button>
             </form>
