@@ -1,23 +1,16 @@
-// src/services/clientService.js
-
 const clientModel = require("../models/clientModel");
 
 const clientService = {
-
     findOrCreate: async ({ nom, email, telephone }) => {
+        // On check si le client existe déjà
+        let client = await clientModel.findByTelephone(telephone);
+        if (!client && email) client = await clientModel.findByEmail(email);
 
-        const existingBynom = await clientModel.findByNom(nom);
-        if (existingBynom) return existingBynom;
+        if (client) return client.id;
 
-        const existingByemail = await clientModel.findByEmail(email);
-        if (existingByemail) return existingByemail;
-
-        const existingBytelephone = await clientModel.findByTelephone(telephone);
-        if (existingBytelephone) return existingBytelephone;
-
+        // Sinon, création
         return await clientModel.insert({ nom, email, telephone });
     }
-
 };
 
 module.exports = clientService;

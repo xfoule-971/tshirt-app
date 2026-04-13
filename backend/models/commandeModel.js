@@ -10,6 +10,7 @@ const commandeModel = {
             SELECT 
                 com.*,
                 cli.nom AS client_nom,
+                cli.email AS client_email,
                 cli.telephone AS client_tel
             FROM commandes com
             LEFT JOIN clients cli ON com.client_id = cli.id
@@ -26,6 +27,7 @@ const commandeModel = {
             SELECT 
                 com.*,
                 cli.nom AS client_nom,
+                cli.email AS client_email,
                 cli.telephone AS client_tel
             FROM commandes com
             LEFT JOIN clients cli ON com.client_id = cli.id

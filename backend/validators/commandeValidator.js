@@ -1,7 +1,7 @@
 const { body, param } = require("express-validator");
 
 /**
- * Règles communes pour les items de commande
+ * ITEMS
  */
 const itemRules = [
 
@@ -10,44 +10,51 @@ const itemRules = [
         .withMessage("Au moins un produit est requis"),
 
     body("items.*.produit_id")
-        .notEmpty().withMessage("Produit requis")
         .isInt().withMessage("Produit invalide"),
 
     body("items.*.logo_id")
-        .notEmpty().withMessage("Logo requis")
         .isInt().withMessage("Logo invalide"),
 
     body("items.*.taille_id")
-        .notEmpty().withMessage("Taille requise")
         .isInt().withMessage("Taille invalide"),
 
     body("items.*.quantite")
-        .notEmpty().withMessage("Quantité requise")
-        .isInt({ min: 1 }).withMessage("Quantité minimum = 1")
+        .isInt({ min: 1 }).withMessage("Quantité invalide")
 ];
 
 /**
- * Règles communes commande
+ * CLIENT (OBJET)
  */
-const baseRules = [
+const clientRules = [
 
-    body("client_id")
-        .notEmpty().withMessage("Client requis")
-        .isInt().withMessage("Client invalide")
+    body("client")
+        .exists().withMessage("Client requis")
+        .isObject().withMessage("Client invalide"),
+
+    body("client.nom")
+        .notEmpty().withMessage("Nom requis"),
+
+    body("client.telephone")
+        .notEmpty().withMessage("Téléphone requis")
+        .matches(/^[0-9]{10}$/).withMessage("Téléphone invalide"),
+
+    body("client.email")
+        .optional()
+        .isEmail().withMessage("Email invalide")
 ];
 
 /**
- * CREATE commande
+ * CREATE
  */
 const create = [
 
-    ...baseRules,
+    ...clientRules,
     ...itemRules
 
 ];
 
 /**
- * UPDATE commande (admin)
+ * UPDATE (ADMIN)
  */
 const update = [
 
@@ -57,16 +64,7 @@ const update = [
     body("statut")
         .optional()
         .isIn(["en_attente", "en_preparation", "pret", "livre"])
-        .withMessage("Statut invalide"),
-
-    body("total")
-        .optional()
-        .isFloat({ gt: 0 })
-        .withMessage("Total invalide"),
-
-    body("client_id")
-        .optional()
-        .isInt().withMessage("Client invalide")
+        .withMessage("Statut invalide")
 ];
 
 module.exports = {

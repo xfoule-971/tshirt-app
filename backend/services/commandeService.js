@@ -1,73 +1,124 @@
-// src/services/public/commandeService.js
-
 const db = require("../config/db");
-
 const commandeModel = require("../models/commandeModel");
 const commandeItemModel = require("../models/commandeItemModel");
-const clientService = require("../services/clientService");
+const clientService = require("./clientService");
 
 const commandeService = {
 
-    /**
-     * Création commande client
-     */
     create: async (data) => {
 
-        const { nom, telephone, items } = data;
+        const { client, items } = data;
 
-        // 1. Client
-        const client_id = await clientService.findOrCreate({
-            nom,
-            telephone
-        });
+        if (!client || !items || items.length === 0) {
+            throw new Error("Données client ou articles manquantes");
+        }
 
-        let total = 0;
+        // =========================
+        // TRANSACTION
+        // =========================
+        const connection = await db.getConnection();
 
-        // 2. Calcul sécurisé
-        for (let item of items) {
+        try {
 
-            const [[produit]] = await db.execute(
-                "SELECT prix_base FROM produits WHERE id = ?",
-                [item.produit_id]
-            );
+            await connection.beginTransaction();
 
-            const [[taille]] = await db.execute(
-                "SELECT prix_supplement FROM tailles WHERE id = ?",
-                [item.taille_id]
-            );
+            // =========================
+            // CLIENT
+            // =========================
+            const client_id = await clientService.findOrCreate({
+                nom: client.nom,
+                email: client.email,
+                telephone: client.telephone
+            });
 
-            if (!produit || !taille) {
-                throw new Error("Produit ou taille invalide");
+            let total = 0;
+
+            // =========================
+            // TRAITEMENT ITEMS
+            // =========================
+            for (let item of items) {
+
+                if (item.quantite <= 0) {
+                    throw new Error("Quantité invalide");
+                }
+
+                // PRODUIT
+                const [produitRows] = await connection.execute(
+                    "SELECT prix_base FROM produits WHERE id = ?",
+                    [item.produit_id]
+                );
+
+                if (produitRows.length === 0) {
+                    throw new Error(`Produit introuvable ID ${item.produit_id}`);
+                }
+
+                // TAILLE
+                const [tailleRows] = await connection.execute(
+                    "SELECT prix_supplement FROM tailles WHERE id = ?",
+                    [item.taille_id]
+                );
+
+                if (tailleRows.length === 0) {
+                    throw new Error(`Taille introuvable ID ${item.taille_id}`);
+                }
+
+                const prixUnitaire =
+                    Number(produitRows[0].prix_base) +
+                    Number(tailleRows[0].prix_supplement);
+
+                item.prix_unitaire = prixUnitaire;
+
+                total += prixUnitaire * item.quantite;
             }
 
-            const prix = produit.prix_base + taille.prix_supplement;
-
-            item.prix_unitaire = prix;
-
-            total += prix * item.quantite;
-        }
-
-        // 3. Création commande
-        const commandeId = await commandeModel.insert({
-            client_id,
-            total,
-            statut: "en_attente"
-        });
-
-        // 4. Ajout items
-        for (let item of items) {
-            await commandeItemModel.insert({
-                commande_id: commandeId,
-                ...item
+            // =========================
+            // COMMANDE
+            // =========================
+            const commandeId = await commandeModel.insert({
+                client_id,
+                total,
+                statut: "en_attente"
             });
+
+            // =========================
+            // ITEMS
+            // =========================
+            for (let item of items) {
+
+                await commandeItemModel.insert({
+                    commande_id: commandeId,
+                    produit_id: item.produit_id,
+                    logo_id: item.logo_id,
+                    taille_id: item.taille_id,
+                    quantite: item.quantite,
+                    prix_unitaire: item.prix_unitaire
+                });
+
+            }
+
+            // =========================
+            // COMMIT
+            // =========================
+            await connection.commit();
+
+            return {
+                commandeId,
+                total
+            };
+
+        } catch (error) {
+
+            await connection.rollback();
+            console.error("Erreur commande:", error.message);
+
+            throw error;
+
+        } finally {
+
+            connection.release();
+
         }
-
-        return {
-            commandeId,
-            total
-        };
     }
-
 };
 
 module.exports = commandeService;
