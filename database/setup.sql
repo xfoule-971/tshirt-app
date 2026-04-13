@@ -96,7 +96,9 @@ INSERT INTO ecoles (nom) VALUES
 -- PRODUITS
 INSERT INTO produits (nom, prix_base, image) VALUES
 ('T-shirt blanc', 10.00, 'tshirt-blanc.png'),
-('T-shirt vert', 12.00, 'tshirt-vert.png');
+('T-shirt bleu', 11.00, 'tshirt-bleu.png'),
+('T-shirt rouge', 12.00, 'tshirt-rouge.png'),
+('T-shirt vert', 13.00, 'tshirt-vert.png');
 
 -- LOGOS
 INSERT INTO logos (nom, image, ecole_id) VALUES
