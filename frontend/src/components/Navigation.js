@@ -13,7 +13,7 @@ const Navigation = () => {
 
     return (
 
-        <nav className="navbar navbar-expand-lg navbar-dark px-5 bg-primary fixed-top">
+        <nav className="navbar navbar-expand-lg navbar-dark px-5 py-3 bg-primary fixed-top">
 
             <div className="container-fluid">
 

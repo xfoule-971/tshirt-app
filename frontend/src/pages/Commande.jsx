@@ -12,29 +12,33 @@ import PriceSummary from "../components/commande/PriceSummary";
 import SubmitButton from "../components/commande/SubmitButton";
 
 const Commande = () => {
-
-    // On récupère l'id de l'école depuis l'URL (ID optionnel avec :ecoleId?)
+    // On récupère l'id de l'école depuis l'URL si présent (/commande/5)
     const { ecoleId } = useParams();
 
+    // États pour les données de l'API
     const [produits, setProduits] = useState([]);
     const [logos, setLogos] = useState([]); 
     const [tailles, setTailles] = useState([]);
 
+    // États pour la sélection utilisateur
     const [selectedProduit, setSelectedProduit] = useState(null);
     const [selectedLogo, setSelectedLogo] = useState(null); 
     const [selectedTaille, setSelectedTaille] = useState(null);
     const [quantite, setQuantite] = useState(1);
 
-    const [client, setClient] = useState({ nom: "", telephone: "" });
+    // État pour les informations client (Email inclus)
+    const [client, setClient] = useState({ 
+        nom: "", 
+        email: "", 
+        telephone: "" 
+    });
 
     const [total, setTotal] = useState(0);
 
-    // FETCH
+    // 1. Chargement initial des données
     useEffect(() => {
-
         const fetchData = async () => {
             try {
-                // On récupère TOUT (Produits, Logos, Tailles) pour être prêt dans tous les cas
                 const [p, l, t] = await Promise.all([
                     fetch(`${API_URL}/api/produits`).then(r => r.json()),
                     fetch(`${API_URL}/api/logos`).then(r => r.json()), 
@@ -45,18 +49,16 @@ const Commande = () => {
                 setLogos(l);
                 setTailles(t);
                 
-                // Pré-sélection par défaut pour les calculs (Produit et Taille)
+                // Sélection par défaut
                 if (p.length > 0) setSelectedProduit(p[0]);
                 if (t.length > 0) setSelectedTaille(t[0]);
 
-                // LOGIQUE DE VERROUILLAGE :
-                // Si on a un ecoleId (Venu de l'accueil), on cherche et on fixe le logo
+                // Gestion du logo imposé ou libre
                 if (ecoleId && l.length > 0) {
-                    const logoEcole = l.find(item => item.ecole_id === ecoleId);
+                    // Utilisation de Number() et === pour éviter l'erreur de linting
+                    const logoEcole = l.find(item => Number(item.ecole_id) === Number(ecoleId));
                     setSelectedLogo(logoEcole || null);
-                } 
-                // Sinon (Venu de la Navbar), selectedLogo reste null pour forcer le choix
-                else {
+                } else {
                     setSelectedLogo(null);
                 }
 
@@ -66,71 +68,88 @@ const Commande = () => {
         };
 
         fetchData();
-
     }, [ecoleId]);
 
-    // CALCUL PRIX
+    // 2. Calcul automatique du prix total
     useEffect(() => {
-
         if (!selectedProduit || !selectedTaille) return;
 
-        // Number() pour éviter le bug du NaN
         const prixB = Number(selectedProduit.prix_base) || 0;
         const prixS = Number(selectedTaille.prix_supplement) || 0;
         const qte = Number(quantite) || 1;
 
         setTotal((prixB + prixS) * qte);
-
     }, [selectedProduit, selectedTaille, quantite]);
 
-    // SUBMIT
+    // 3. Soumission de la commande au Backend
     const handleSubmit = async () => {
-
+        // Validation côté client
         if (!selectedLogo) {
             alert("S'il te plaît, choisis d'abord le logo de ton école !");
             return;
         }
 
-        const res = await fetch(`${API_URL}/api/commandes`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                client,
-                items: [{
-                    produit_id: selectedProduit?.id,
-                    logo_id: selectedLogo?.id,
-                    taille_id: selectedTaille?.id,
-                    quantite
-                }]
-            })
-        });
+        if (!client.nom.trim() || !client.email.trim() || !client.telephone.trim()) {
+            alert("Merci de remplir toutes tes coordonnées (Nom, Email, Téléphone).");
+            return;
+        }
 
-        if (res.ok) alert("Commande envoyée ✅");
+        try {
+            const res = await fetch(`${API_URL}/api/commandes`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    client: client, // Objet { nom, email, telephone }
+                    items: [{
+                        produit_id: selectedProduit?.id,
+                        logo_id: selectedLogo?.id,
+                        taille_id: selectedTaille?.id,
+                        quantite: Number(quantite)
+                    }]
+                })
+            });
+
+            if (res.ok) {
+                alert("Ta commande a bien été reçue ! ✅");
+                // On pourrait vider le formulaire ici si besoin
+            } else {
+                const errorData = await res.json();
+                alert(`Erreur : ${errorData.message || "Échec de la commande"}`);
+            }
+        } catch (error) {
+            console.error("Erreur lors de l'envoi :", error);
+            alert("Le serveur ne répond pas. Vérifie ta connexion.");
+        }
     };
 
     return (
         <>
+            {/* Hero Section */}
             <HeroCard
-                titre1="Finaliser votre commande"
-                titre2="Personnalise ton t-shirt"
-                showButtonLink= {false}
+                titre1="Finaliser ta commande"
+                titre2="Personnalise ton t-shirt en quelques clics"
+                showDashboardLink={false}
             />
             
             <div className="container my-5">
+                {/* Conteneur principal du formulaire */}
+                <div className="bg-success-subtle p-4 rounded-3 shadow-sm border border-success-subtle">
+                    
+                    {/* Étape 1 : Modèle */}
+                    <section className="mb-5">
+                        <h3 className="fw-bold mb-3 fs-5 text-uppercase">1. Choisis ton modèle</h3>
+                        <ProductSelector 
+                            produits={produits}
+                            selected={selectedProduit}
+                            onSelect={setSelectedProduit}
+                        />
+                    </section>
 
-                <div className="bg-success-subtle p-4 rounded-2">
-                    {/* Choix du Produit */}
-                    <ProductSelector 
-                        produits={produits}
-                        selected={selectedProduit}
-                        onSelect={setSelectedProduit}
-                    />
-
-                    {/* Choix du Logo : Verrouillé si ecoleId existe, sinon Grille de choix */}
-                    <div className="mb-4">
-                        <h3 className="fw-bold mb-3 fs-5">LOGO</h3>
+                    {/* Étape 2 : Logo */}
+                    <section className="mb-5">
+                        <h3 className="fw-bold mb-3 fs-5 text-uppercase">2. Ton école</h3>
                         {ecoleId && selectedLogo ? (
-                            /* CAS VERROUILLÉ (Venu de l'accueil) */
+                            /* Affichage si logo pré-selectionné via URL */
                             <div className="row">
                                 <div className="col-6 col-md-4 col-lg-2">
                                     <div className="card h-100 p-2 text-center border-success bg-light shadow-sm">
@@ -146,29 +165,44 @@ const Commande = () => {
                                 </div>
                             </div>
                         ) : (
-                            /* CAS LIBRE (Venu de la Navbar) */
+                            /* Grille de sélection libre */
                             <LogoSelector 
                                 logos={logos} 
                                 selected={selectedLogo} 
                                 onSelect={setSelectedLogo} 
                             />
                         )}
-                    </div>
+                    </section>
 
-                    {/* Choix de la Taille */}
-                    <SizeSelector 
-                        tailles={tailles}
-                        selected={selectedTaille}
-                        onSelect={setSelectedTaille}
-                    />
+                    {/* Étape 3 : Taille & Quantité */}
+                    <section className="mb-5">
+                        <h3 className="fw-bold mb-3 fs-5 text-uppercase">3. Taille et Quantité</h3>
+                        <SizeSelector 
+                            tailles={tailles}
+                            selected={selectedTaille}
+                            onSelect={setSelectedTaille}
+                        />
+                        <div className="mt-4">
+                            <QuantitySelector quantite={quantite} setQuantite={setQuantite} />
+                        </div>
+                    </section>
 
-                    <QuantitySelector quantite={quantite} setQuantite={setQuantite} />
+                    {/* Étape 4 : Informations Client */}
+                    <section className="mb-5">
+                        <h3 className="fw-bold mb-3 fs-5 text-uppercase">4. Tes coordonnées</h3>
+                        <CustomerForm client={client} setClient={setClient} />
+                    </section>
                     
-                    <CustomerForm client={client} setClient={setClient} />
+                    <hr className="my-4" />
                     
+                    {/* Récapitulatif du prix */}
                     <PriceSummary total={total} />
 
-                    <SubmitButton onSubmit={handleSubmit} />
+                    {/* Bouton de validation */}
+                    <div className="mt-4 text-end">
+                        <SubmitButton onSubmit={handleSubmit} />
+                    </div>
+
                 </div>
             </div>
         </>
@@ -176,3 +210,6 @@ const Commande = () => {
 };
 
 export default Commande;
+
+
+

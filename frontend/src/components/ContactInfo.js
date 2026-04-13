@@ -1,4 +1,4 @@
-import { FaInstagram, FaTiktok } from "react-icons/fa";
+import { FaEnvelopeOpenText, FaPhoneAlt,FaMapMarkerAlt } from "react-icons/fa";
 
 const ContactInfo = () => {
 
@@ -12,15 +12,17 @@ const ContactInfo = () => {
 
                     {/* Titre */}
                     <h3 className="card-title fw-bold d-inline-block border-bottom border-4 pb-2 mb-5">
-                        Parlons d'art et de vos envies
+                        Mes infos
                     </h3>
 
                     <div className="card-text d-flex flex-column align-items-start">
 
                         <p className="justif-text">
-                            Que ce soit pour une commande personnalisée, 
-                            une question sur une œuvre ou simplement 
-                            pour échanger sur ma démarche, je vous réponds avec plaisir.
+                            Vous avez une ou des questions 1 ?
+                        </p>
+
+                        <p className="justif-text">
+                            Vous avez une ou des questions 2 ?
                         </p>
 
                         <p className="justif-text mb-0">
@@ -28,24 +30,47 @@ const ContactInfo = () => {
                         </p>
 
                         {/* Bloc des réseaux sociaux */}
-                        <div className="d-flex gap-3 survol-social">
+                        <div className="d-flex flex-column align-items-start gap-3 p-3">
 
                             <a
-                                href="https://www.instagram.com"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                style={{ fontSize: "32px", color: "#fff" }}
+                                href="mailto:dimitrifoule@gmail.com"
+                                className="d-flex align-items-center text-decoration-none"
                             >
-                                <FaInstagram />
+
+                                <FaEnvelopeOpenText style={{ fontSize: "20px", color: "#fff" }} />
+
+                                <span className="text-light mx-2 survol-link">
+                                    dimitrifoule@gmail.com
+                                </span>
+
+                            </a>
+                            
+                            <a
+                                href="tel:+590690728278"
+                                className="d-flex align-items-center text-decoration-none"
+                            >
+
+                                <FaPhoneAlt style={{ fontSize: "20px", color: "#fff" }} />
+
+                                <span className="text-light mx-2 survol-link">
+                                    0690 72 82 78
+                                </span>
+
                             </a>
 
                             <a
-                                href="https://www.tiktok.com"
+                                href="https://www.google.com"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                style={{ fontSize: "32px", color: "#fff" }}
+                                className="d-flex align-items-center text-decoration-none"
                             >
-                                <FaTiktok />
+
+                                <FaMapMarkerAlt style={{ fontSize: "20px", color: "#fff" }} />
+
+                                <span className="text-light mx-2 survol-link">
+                                    Adresse société
+                                </span>
+
                             </a>
 
                         </div>

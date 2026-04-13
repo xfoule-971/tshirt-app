@@ -45,7 +45,7 @@ const ContactForm = () => {
 
         try {
 
-            // 🔥 TOKEN V3 (invisible)
+            // TOKEN V3 (invisible)
             const token = await executeRecaptcha("contact_form");
 
             const response = await fetch(`${API_URL}/api/contact`, {

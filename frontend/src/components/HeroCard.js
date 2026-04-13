@@ -4,10 +4,10 @@ const HeroCard = ({ titre1, titre2, showButtonLink = true }) => {
 
     return (
 
-        <div className="d-flex flex-column align-items-center text-center bg-primary-subtle p-2" style={{ zIndex: '1'}}>
+        <div className="d-flex flex-column align-items-center text-center bg-primary-subtle px-2 py-5" style={{ zIndex: '1'}}>
 
             {/* Titre principal */}
-            <h1 className="text-light fw-bold mt-4" style={{ fontSize : '46px', zIndex: '2'}}>
+            <h1 className="text-light fw-bold mt-5" style={{ fontSize : '46px', zIndex: '2'}}>
                 {titre1}
             </h1>
 
@@ -15,7 +15,7 @@ const HeroCard = ({ titre1, titre2, showButtonLink = true }) => {
             <div className="d-flex flex-column align-items-center text-center" style={{ zIndex: '2'}}>
 
                 {/* Sous-titre */}
-                <h2 className="text-light fw-bold mb-5 w-75" style={{ fontSize : '26px'}}>
+                <h2 className="text-light fw-bold mb-5" style={{ fontSize : '26px'}}>
                     {titre2}
                 </h2>
 
