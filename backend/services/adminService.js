@@ -157,23 +157,44 @@ const adminService = {
     //  COMMANDES
     // =========================
 
-    /**
-     * Liste commandes (admin dashboard)
-     */
     getAllCommandes: async () => {
 
         const [rows] = await db.execute(`
             SELECT 
-                c.*,
-                cl.nom AS client_nom,
-                cl.telephone
-            FROM commandes c
-            LEFT JOIN clients cl ON c.client_id = cl.id
-            ORDER BY c.id DESC
+                com.id,
+                com.total,
+                com.statut,
+                com.created_at,
+
+                cli.nom AS client_nom,
+                cli.telephone AS client_tel,
+
+                GROUP_CONCAT(
+                    CONCAT(
+                        IFNULL(p.nom, 'Produit supprimé'), '|',
+                        IFNULL(p.image, 'no-image.jpg'), '|',
+                        ci.quantite, '|',
+                        IFNULL(t.nom, '?')
+                    )
+                    SEPARATOR '||'
+                ) AS items
+
+            FROM commandes com
+
+            LEFT JOIN clients cli ON com.client_id = cli.id
+
+            LEFT JOIN commande_items ci ON ci.commande_id = com.id
+            LEFT JOIN produits p ON ci.produit_id = p.id
+            LEFT JOIN tailles t ON ci.taille_id = t.id
+
+            GROUP BY com.id
+            ORDER BY com.id DESC
         `);
 
         return rows;
     },
+
+
 
     /**
      * Changer statut commande
