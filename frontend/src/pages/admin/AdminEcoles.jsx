@@ -7,7 +7,7 @@ import FormUniv from "../../components/admin/FormUniv";
 import TableUniv from "../../components/admin/TableUniv";
 import ModalUniv from "../../components/admin/ModalUniv";
 
-const AdminTaille = () => {
+const AdminEcoles = () => {
 
     const navigate = useNavigate();
 
@@ -39,7 +39,7 @@ const AdminTaille = () => {
 
         try {
 
-            const res = await authFetch("/api/tailles");
+            const res = await authFetch("/api/ecoles");
 
             if (!res) return;
 
@@ -51,7 +51,7 @@ const AdminTaille = () => {
 
         } catch (err) {
 
-            console.error("Erreur fetch tailles :", err);
+            console.error("Erreur fetch ecoles :", err);
             setData([]);
 
         } finally {
@@ -71,11 +71,11 @@ const AdminTaille = () => {
      */
     const handleDelete = async (id) => {
 
-        if (!window.confirm("Supprimer cette taille ?")) return;
+        if (!window.confirm("Supprimer cet école ?")) return;
 
         try {
 
-            const res = await authFetch(`/api/admin/tailles/${id}`, {
+            const res = await authFetch(`/api/admin/ecoles/${id}`, {
                 method: "DELETE"
             });
 
@@ -116,7 +116,7 @@ const AdminTaille = () => {
         <>
 
             <AdminHeroCard 
-                titre1="Gestion des tailles" 
+                titre1="Gestion des écoles" 
                 showDashboardLink={true}
             />
 
@@ -126,25 +126,15 @@ const AdminTaille = () => {
 
                     {/* Formulaire */}
                     <FormUniv
-                        endpoint="/api/admin/tailles"
+                        endpoint="/api/admin/ecoles"
                         onSuccess={fetchData}
-                        withImage={true}
                         fields={[
 
                             {
                                 name: "nom",
-                                placeholder: "Nom de la taille",
+                                placeholder: "Nom de l'école",
                                 required: true
                             },
-                            {
-                                name: "prix_supplement",
-                                type: "number",
-                                step:"0.01",
-                                min:"0",
-                                placeholder: "Tarif (€)",
-                                required: true,
-                                defaultValue: 0
-                            }
 
                         ]}
                     />
@@ -165,9 +155,8 @@ const AdminTaille = () => {
                             onEdit={handleEdit}
                             onDelete={handleDelete}
                             columns={[
-                                
-                                { key: "nom", label: "Nom de la taille" },
-                                { key: "prix_supplement", label: "Tarif" }
+
+                                { key: "nom", label: "Nom de l'école" }
 
                             ]}
                         />
@@ -181,26 +170,16 @@ const AdminTaille = () => {
 
                     <ModalUniv
                         item={selected}
-                        endpoint={`/api/admin/produits/${selected.id}`}
+                        endpoint={`/api/admin/ecoles/${selected.id}`}
                         onClose={() => setSelected(null)}
                         onSuccess={fetchData}
-                        withImage={true}
                         fields={[
 
                             {
                                 name: "nom",
-                                placeholder: "Nom de la taille",
+                                placeholder: "Nom du l'école",
                                 required: true
                             },
-                            {
-                                name: "prix_supplement",
-                                type: "number",
-                                step:"0.01",
-                                min:"0",
-                                placeholder: "Tarif (€)",
-                                required: true,
-                                defaultValue: 0
-                            }
 
                         ]}
 
@@ -216,4 +195,4 @@ const AdminTaille = () => {
 
 };
 
-export default AdminTaille;
+export default AdminEcoles;

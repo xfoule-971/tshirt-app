@@ -11,10 +11,10 @@ import Contact from "./pages/public/Contact";
 import AdminLogin from "./pages/admin/AdminLogin"
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminProducts from "./pages/admin/AdminProducts";
-import AdminEcole from "./pages/admin/AdminEcole";
+import AdminEcoles from "./pages/admin/AdminEcoles";
 import AdminLogos from "./pages/admin/AdminLogos";
-import AdminTaille from "./pages/admin/AdminTaille";
-import AdminCommande from "./pages/admin/AdminCommande";
+import AdminTailles from "./pages/admin/AdminTailles";
+import AdminCommandes from "./pages/admin/AdminCommandes"
 
 import Error from "./pages/public/Error";
 
@@ -42,10 +42,10 @@ const App = () => {
                 <Route path="/admin/login" element={<AdminLogin />}/>
                 <Route path="/admin/dashboard" element={<AdminDashboard />}/>
                 <Route path="/admin/produits" element={<AdminProducts />}/>
-                <Route path="/admin/ecoles" element={<AdminEcole />}/>
+                <Route path="/admin/ecoles" element={<AdminEcoles />}/>
                 <Route path="/admin/logos" element={<AdminLogos />}/>
-                <Route path="/admin/tailles" element={<AdminTaille />}/>
-                <Route path="/admin/commandes" element={<AdminCommande />}/>
+                <Route path="/admin/tailles" element={<AdminTailles />}/>
+                <Route path="/admin/commandes" element={<AdminCommandes />}/>
 
                 {/* Erreur système */}
                 <Route path="*" element={<Error />} />
