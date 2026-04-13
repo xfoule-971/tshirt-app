@@ -13,8 +13,8 @@ const createAdmin = async () => {
         // PARAMÈTRES À MODIFIER
         // =========================
 
-        const identifiant = "bacchus971";
-        const password = "admin97170";
+        const identifiant = "";
+        const password = "";
 
         // =========================
         // CHECK SI EXISTE DÉJÀ
