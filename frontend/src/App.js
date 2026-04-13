@@ -8,6 +8,10 @@ import Commande from "./pages/Commande";
 import Help from "./pages/Help";
 import Contact from "./pages/Contact";
 
+import AdminLogin from "./pages/admin/AdminLogin"
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminProducts from "./pages/admin/AdminProducts";
+
 import Error from "./pages/Error";
 
 import Mentions from "./pages/Mentions";
@@ -29,7 +33,12 @@ const App = () => {
                 <Route path="/commander/:ecoleId?" element={<Commande />} />
                 <Route path="/help" element={<Help />} />
                 <Route path="/contact" element={<Contact />} />
-                
+
+                {/* Pages administrateurs */}
+                <Route path="/admin/login" element={<AdminLogin />}/>
+                <Route path="/admin/dashboard" element={<AdminDashboard />}/>
+                <Route path="/admin/produits" element={<AdminProducts />}/>
+
                 {/* Erreur système */}
                 <Route path="*" element={<Error />} />
                 
