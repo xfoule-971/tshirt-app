@@ -26,11 +26,12 @@ const Commande = () => {
     const [selectedTaille, setSelectedTaille] = useState(null);
     const [quantite, setQuantite] = useState(1);
 
-    // État pour les informations client (Email inclus)
+    // État pour les informations client
     const [client, setClient] = useState({ 
         nom: "", 
         email: "", 
-        telephone: "" 
+        telephone: "",
+        pays: "FR"
     });
 
     const [total, setTotal] = useState(0);
@@ -55,7 +56,6 @@ const Commande = () => {
 
                 // Gestion du logo imposé ou libre
                 if (ecoleId && l.length > 0) {
-                    // Utilisation de Number() et === pour éviter l'erreur de linting
                     const logoEcole = l.find(item => Number(item.ecole_id) === Number(ecoleId));
                     setSelectedLogo(logoEcole || null);
                 } else {
@@ -99,7 +99,7 @@ const Commande = () => {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    client: client, // Objet { nom, email, telephone }
+                    client: client,
                     items: [{
                         produit_id: selectedProduit?.id,
                         logo_id: selectedLogo?.id,
@@ -111,7 +111,21 @@ const Commande = () => {
 
             if (res.ok) {
                 alert("Ta commande a bien été reçue ! ✅");
-                // On pourrait vider le formulaire ici si besoin
+
+                // --- RESET DU FORMULAIRE ---
+                setClient({ nom: "", email: "", telephone: "", pays: "FR" });
+                setQuantite(1);
+                
+                // Si l'école n'était pas imposée par l'URL, on reset le logo
+                if (!ecoleId) {
+                    setSelectedLogo(null);
+                }
+                
+                // On remet les premiers éléments par défaut
+                if (produits.length > 0) setSelectedProduit(produits[0]);
+                if (tailles.length > 0) setSelectedTaille(tailles[0]);
+                // ----------------------------
+
             } else {
                 const errorData = await res.json();
                 alert(`Erreur : ${errorData.message || "Échec de la commande"}`);
@@ -124,7 +138,6 @@ const Commande = () => {
 
     return (
         <>
-            {/* Hero Section */}
             <HeroCard
                 titre1="Finaliser ta commande"
                 titre2="Personnalise ton t-shirt en quelques clics"
@@ -132,7 +145,6 @@ const Commande = () => {
             />
             
             <div className="container my-5">
-                {/* Conteneur principal du formulaire */}
                 <div className="bg-success-subtle p-4 rounded-3 shadow-sm border border-success-subtle">
                     
                     {/* Étape 1 : Modèle */}
@@ -149,7 +161,6 @@ const Commande = () => {
                     <section className="mb-5">
                         <h3 className="fw-bold mb-3 fs-5 text-uppercase">2. Ton école</h3>
                         {ecoleId && selectedLogo ? (
-                            /* Affichage si logo pré-selectionné via URL */
                             <div className="row">
                                 <div className="col-6 col-md-4 col-lg-2">
                                     <div className="card h-100 p-2 text-center border-success bg-light shadow-sm">
@@ -165,7 +176,6 @@ const Commande = () => {
                                 </div>
                             </div>
                         ) : (
-                            /* Grille de sélection libre */
                             <LogoSelector 
                                 logos={logos} 
                                 selected={selectedLogo} 
@@ -195,14 +205,11 @@ const Commande = () => {
                     
                     <hr className="my-4" />
                     
-                    {/* Récapitulatif du prix */}
                     <PriceSummary total={total} />
 
-                    {/* Bouton de validation */}
                     <div className="mt-4 text-end">
                         <SubmitButton onSubmit={handleSubmit} />
                     </div>
-
                 </div>
             </div>
         </>
@@ -210,6 +217,7 @@ const Commande = () => {
 };
 
 export default Commande;
+
 
 
 

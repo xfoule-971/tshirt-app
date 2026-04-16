@@ -1,299 +1,110 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { authFetch } from "../../services/authFetch";
-import { API_URL } from "../../services/config";
 
 import AdminHeroCard from "../../components/admin/AdminHerocard";
 import TableUniv from "../../components/admin/TableUniv";
 import ModalUniv from "../../components/admin/ModalUniv";
 
 const AdminCommandes = () => {
-
     const navigate = useNavigate();
-
     const [data, setData] = useState([]);
     const [selected, setSelected] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    /**
-     * =========================
-     * AUTH CHECK
-     * =========================
-     */
     useEffect(() => {
-
         const token = localStorage.getItem("token");
-
-        if (!token) {
-
-            navigate("/admin/login");
-
-        }
-
+        if (!token) navigate("/admin/login");
     }, [navigate]);
 
-    /**
-     * =========================
-     * FETCH COMMANDES (SECURISE)
-     * =========================
-     */
     const fetchCommandes = useCallback(async () => {
-
         setLoading(true);
-
         try {
-
             const res = await authFetch(`/api/admin/commandes`);
-
             if (!res) return;
-
             const result = await res.json();
-
-            // Sécurisation du format
             const finalData = Array.isArray(result) ? result : result.data || [];
-
             setData(finalData);
-
         } catch (err) {
-
-            console.error("Erreur fetch commandes :", err);
+            console.error("Erreur fetch :", err);
             setData([]);
-
         } finally {
-
             setLoading(false);
-
         }
-
     }, []);
 
     useEffect(() => {
-
         fetchCommandes();
-
     }, [fetchCommandes]);
 
-    /**
-     * =========================
-     * DELETE COMMANDE
-     * =========================
-     */
     const handleDelete = async (id) => {
-
-        if (!window.confirm("Supprimer cette commande et ses articles ?")) return;
-
+        if (!window.confirm("Supprimer cette commande ?")) return;
         try {
-
-            const res = await authFetch(`/api/admin/commandes/${id}`, {
-                method: "DELETE"
-            });
-
-            if (res && res.ok) {
-
-                fetchCommandes();
-
-            }
-
-        } catch (err) {
-
-            console.error(err);
-            alert("Erreur lors de la suppression");
-
-        }
-
+            const res = await authFetch(`/api/admin/commandes/${id}`, { method: "DELETE" });
+            if (res && res.ok) fetchCommandes();
+        } catch (err) { console.error(err); }
     };
 
-    /**
-     * =========================
-     * EDIT (OUVRIR MODAL)
-     * =========================
-     */
-    const handleEdit = (item) => {
-
-        setSelected(item);
-
-    };
+    const handleEdit = (item) => { setSelected(item); };
 
     return (
-
         <>
-
-            {/* HERO ADMIN */}
-            <AdminHeroCard 
-                titre1="Gestion des Commandes" 
-                titre2="Suivi des ventes et clients"
-                showDashboardLink={true}
-            />
-
+            <AdminHeroCard titre1="Gestion des Commandes" titre2="Suivi des ventes" showDashboardLink={true} />
             <section className="container my-5 p-3">
-
-                {/* LOADING */}
                 {loading ? (
-
-                    <div className="text-center py-5">
-
-                        <div className="spinner-border text-warning"></div>
-
-                    </div>
-
+                    <div className="text-center py-5"><div className="spinner-border text-warning"></div></div>
                 ) : (
-
                     <TableUniv
                         data={data}
                         onEdit={handleEdit}
                         onDelete={handleDelete}
-
                         columns={[
-
+                            { key: "id", label: "N°", render: (c) => <strong>#{c.id}</strong> },
+                            { key: "client_nom", label: "Client", render: (c) => (
+                                <div><div className="fw-bold">{c.client_nom}</div><small>{c.client_tel}</small></div>
+                            )},
+                            { key: "total", label: "Total", render: (c) => <span>{Number(c.total).toFixed(2)} €</span> },
+                            
                             /**
-                             * NUMERO COMMANDE
+                             * ÉTAT AVEC COULEURS DYNAMIQUES
                              */
-                            {
-                                key: "id",
-                                label: "N°",
-                                render: (c) => <strong>#{c.id}</strong>
-                            },
-
-                            /**
-                             * CLIENT
-                             */
-                            {
-                                key: "client_nom",
-                                label: "Client",
-                                render: (c) => (
-
-                                    <div>
-                                        <div className="fw-bold">{c.client_nom}</div>
-                                        <small className="text-muted">{c.client_tel}</small>
-                                    </div>
-
-                                )
-                            },
-
-                            /**
-                             * COMMANDE (IMAGES + DETAILS)
-                             */
-                            {
-                                key: "items",
-                                label: "Commande",
+                            { 
+                                key: "statut", 
+                                label: "État", 
                                 render: (c) => {
-
-                                    if (!c.items) return "—";
-
-                                    const list = c.items.split("||");
-
-                                    return (
-                                        <div>
-
-                                            {list.map((item, i) => {
-
-                                                const [nom, image, qty, taille] = item.split("|");
-
-                                                return (
-
-                                                    <div 
-                                                        key={i} 
-                                                        className="d-flex align-items-center mb-2"
-                                                    >
-
-                                                        {/* IMAGE PRODUIT */}
-                                                        <img
-                                                            src={`${API_URL}/uploads/${image}`}
-                                                            alt={nom}
-                                                            style={{
-                                                                width: 45,
-                                                                height: 45,
-                                                                objectFit: "cover",
-                                                                borderRadius: "6px",
-                                                                marginRight: "10px"
-                                                            }}
-                                                            onError={(e) => {
-                                                                e.target.src = "/no-image.jpg";
-                                                            }}
-                                                        />
-
-                                                        {/* INFOS PRODUIT */}
-                                                        <div className="small">
-
-                                                            <div className="fw-bold">
-                                                                {nom}
-                                                            </div>
-
-                                                            <div className="text-muted">
-                                                                x{qty} • {taille}
-                                                            </div>
-
-                                                        </div>
-
-                                                    </div>
-
-                                                );
-
-                                            })}
-
-                                        </div>
-                                    );
-                                }
-                            },
-
-                            /**
-                             * TOTAL
-                             */
-                            {
-                                key: "total",
-                                label: "Total",
-                                render: (c) => (
-                                    <span className="fw-bold">
-                                        {Number(c.total).toFixed(2)} €
-                                    </span>
-                                )
-                            },
-
-                            /**
-                             * STATUT
-                             */
-                            {
-                                key: "statut",
-                                label: "État",
-                                render: (c) => {
-
-                                    const badges = {
-                                        en_attente: "bg-warning text-dark",
-                                        en_preparation: "bg-info text-white",
-                                        pret: "bg-primary text-white",
-                                        livre: "bg-success text-white"
+                                    // Définition des classes Bootstrap selon le statut
+                                    const statusConfig = {
+                                        en_attente: "bg-warning text-dark", // Jaune
+                                        en_preparation: "bg-info text-white", // Bleu clair
+                                        pret: "bg-primary text-white", // Bleu foncé
+                                        livre: "bg-success text-white" // Vert
                                     };
 
+                                    const badgeClass = statusConfig[c.statut] || "bg-secondary text-white";
+                                    const label = c.statut.replace("_", " ").toUpperCase();
+
                                     return (
-                                        <span className={`badge ${badges[c.statut] || "bg-dark"}`}>
-                                            {c.statut.replace("_", " ").toUpperCase()}
+                                        <span className={`badge ${badgeClass} px-3 py-2 shadow-sm`}>
+                                            {label}
                                         </span>
                                     );
-                                }
+                                } 
                             }
-
                         ]}
                     />
-
                 )}
 
-                {/* =========================
-                    MODAL EDIT STATUT
-                ========================= */}
                 {selected && (
-
                     <ModalUniv
                         item={selected}
-                        endpoint={`/api/admin/commandes/${selected.id}`}
+                        endpoint="/api/admin/commandes"
                         onClose={() => setSelected(null)}
                         onSuccess={fetchCommandes}
-
                         fields={[
-
                             {
                                 name: "statut",
                                 type: "select",
-                                placeholder: "Changer l'état de la commande",
+                                placeholder: "Changer l'état",
                                 options: [
                                     { value: "en_attente", label: "En attente" },
                                     { value: "en_preparation", label: "En préparation" },
@@ -302,18 +113,13 @@ const AdminCommandes = () => {
                                 ],
                                 required: true
                             }
-
                         ]}
                     />
-
                 )}
-
             </section>
-
         </>
-
     );
-
 };
 
 export default AdminCommandes;
+
