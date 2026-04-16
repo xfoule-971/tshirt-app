@@ -145,11 +145,26 @@ router.get(
 );
 
 router.put(
-    "/commandes/:id/statut",
+    "/commandes/:id",
     auth,
     commandeUpdateValidator,
     handleValidation,
     adminController.updateCommandeStatut
 );
+
+/**
+ * =========================
+ * DELETE COMMANDE
+ * =========================
+ */
+router.delete(
+    "/commandes/:id",
+    auth,
+    adminController.deleteCommande
+);
+
+
+
+
 
 module.exports = router;

@@ -224,6 +224,28 @@ const adminController = {
             res.status(400).json({ message: err.message });
         }
 
+    },
+
+    deleteCommande: async (req, res) => {
+
+        try {
+
+            await adminService.deleteCommande(req.params.id);
+
+            res.json({
+                success: true,
+                message: "Commande supprimée"
+            });
+
+        } catch (err) {
+
+            res.status(400).json({
+                success: false,
+                message: err.message
+            });
+
+        }
+
     }
 
 };

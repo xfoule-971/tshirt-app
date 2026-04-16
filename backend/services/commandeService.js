@@ -2,6 +2,7 @@ const db = require("../config/db");
 const commandeModel = require("../models/commandeModel");
 const commandeItemModel = require("../models/commandeItemModel");
 const clientService = require("./clientService");
+const smsService = require("./smsService");
 
 const commandeService = {
 
@@ -13,18 +14,22 @@ const commandeService = {
             throw new Error("Données client ou articles manquantes");
         }
 
-        // =========================
-        // TRANSACTION
-        // =========================
+        /**
+         * =========================
+         * TRANSACTION
+         * =========================
+         */
         const connection = await db.getConnection();
 
         try {
 
             await connection.beginTransaction();
 
-            // =========================
-            // CLIENT
-            // =========================
+            /**
+             * =========================
+             * CLIENT
+             * =========================
+             */
             const client_id = await clientService.findOrCreate({
                 nom: client.nom,
                 email: client.email,
@@ -33,23 +38,25 @@ const commandeService = {
 
             let total = 0;
 
-            // =========================
-            // TRAITEMENT ITEMS
-            // =========================
+            /**
+             * =========================
+             * TRAITEMENT ITEMS
+             * =========================
+             */
             for (let item of items) {
 
-                if (item.quantite <= 0) {
+                if (!item.quantite || item.quantite <= 0) {
                     throw new Error("Quantité invalide");
                 }
 
                 // PRODUIT
                 const [produitRows] = await connection.execute(
-                    "SELECT prix_base FROM produits WHERE id = ?",
+                    "SELECT prix_base FROM produits WHERE id = ? AND actif = 1",
                     [item.produit_id]
                 );
 
                 if (produitRows.length === 0) {
-                    throw new Error(`Produit introuvable ID ${item.produit_id}`);
+                    throw new Error(`Produit introuvable ou inactif (ID ${item.produit_id})`);
                 }
 
                 // TAILLE
@@ -59,7 +66,7 @@ const commandeService = {
                 );
 
                 if (tailleRows.length === 0) {
-                    throw new Error(`Taille introuvable ID ${item.taille_id}`);
+                    throw new Error(`Taille introuvable (ID ${item.taille_id})`);
                 }
 
                 const prixUnitaire =
@@ -67,28 +74,31 @@ const commandeService = {
                     Number(tailleRows[0].prix_supplement);
 
                 item.prix_unitaire = prixUnitaire;
-
                 total += prixUnitaire * item.quantite;
             }
 
-            // =========================
-            // COMMANDE
-            // =========================
+            /**
+             * =========================
+             * COMMANDE
+             * =========================
+             */
             const commandeId = await commandeModel.insert({
                 client_id,
                 total,
                 statut: "en_attente"
             });
 
-            // =========================
-            // ITEMS
-            // =========================
+            /**
+             * =========================
+             * ITEMS
+             * =========================
+             */
             for (let item of items) {
 
                 await commandeItemModel.insert({
                     commande_id: commandeId,
                     produit_id: item.produit_id,
-                    logo_id: item.logo_id,
+                    logo_id: item.logo_id || null,
                     taille_id: item.taille_id,
                     quantite: item.quantite,
                     prix_unitaire: item.prix_unitaire
@@ -96,10 +106,23 @@ const commandeService = {
 
             }
 
-            // =========================
-            // COMMIT
-            // =========================
+            /**
+             * =========================
+             * COMMIT
+             * =========================
+             */
             await connection.commit();
+
+            /**
+             * =========================
+             * SMS CONFIRMATION CLIENT
+             * =========================
+             */
+            await smsService.sendSMS(
+                client.telephone,
+                `Bonjour ${client.nom}, votre commande #${commandeId} a bien été reçue. Total : ${total.toFixed(2)}€`,
+                client.pays || "FR"
+            );
 
             return {
                 commandeId,
@@ -109,8 +132,7 @@ const commandeService = {
         } catch (error) {
 
             await connection.rollback();
-            console.error("Erreur commande:", error.message);
-
+            console.error("Erreur création commande:", error.message);
             throw error;
 
         } finally {

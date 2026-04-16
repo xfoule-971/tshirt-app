@@ -2,12 +2,18 @@ const db = require("../config/db");
 
 const clientModel = {
     findByTelephone: async (telephone) => {
-        const [rows] = await db.execute("SELECT * FROM clients WHERE telephone = ?", [telephone]);
+        const [rows] = await db.execute(
+            "SELECT * FROM clients WHERE telephone = ?", 
+            [telephone]
+        );
         return rows[0];
     },
 
     findByEmail: async (email) => {
-        const [rows] = await db.execute("SELECT * FROM clients WHERE email = ?", [email]);
+        const [rows] = await db.execute(
+            "SELECT * FROM clients WHERE email = ?", 
+            [email]
+        );
         return rows[0];
     },
 
