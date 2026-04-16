@@ -54,6 +54,7 @@ const commandeModel = {
         `);
 
         return rows;
+
     },
 
     /**
@@ -73,6 +74,7 @@ const commandeModel = {
         `, [id]);
 
         return rows[0] || null;
+
     },
 
     /**
@@ -89,6 +91,7 @@ const commandeModel = {
         `, [statut, id]);
 
         return result;
+        
     },
 
     /**

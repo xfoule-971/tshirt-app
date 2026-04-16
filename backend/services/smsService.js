@@ -82,16 +82,20 @@ const sendSMS = async (to, message, pays = "FR") => {
     const formatted = formatPhone(to, pays);
 
     if (!formatted) {
+
         console.error("SMS non envoyé : numéro invalide pour", to);
         return;
+    
     }
 
     try {
 
         await client.messages.create({
+
             body: message,
             from: process.env.TWILIO_PHONE,
             to: formatted
+        
         });
 
         console.log("SMS envoyé à", formatted);
@@ -104,6 +108,8 @@ const sendSMS = async (to, message, pays = "FR") => {
 };
 
 module.exports = {
+
     sendSMS,
     formatPhone // exporté pour les tests unitaires
+
 };

@@ -6,6 +6,7 @@ const commandeItemModel = {
      * Récupérer les items d'une commande
      */
     getByCommandeId: async (commandeId) => {
+
         const [rows] = await db.execute(`
             SELECT 
                 ci.*,
@@ -21,12 +22,14 @@ const commandeItemModel = {
         `, [commandeId]);
 
         return rows;
+
     },
 
     /**
      * Création
      */
     insert: async (data) => {
+
         const { commande_id, produit_id, logo_id, taille_id, quantite, prix_unitaire } = data;
 
         const [result] = await db.execute(`
@@ -36,12 +39,14 @@ const commandeItemModel = {
         `, [commande_id, produit_id, logo_id, taille_id, quantite, prix_unitaire]);
 
         return result.insertId;
+
     },
 
     /**
      * Mise à jour
      */
     update: async (id, data) => {
+
         const { produit_id, logo_id, taille_id, quantite, prix_unitaire } = data;
 
         const [result] = await db.execute(`
@@ -51,18 +56,22 @@ const commandeItemModel = {
         `, [produit_id, logo_id, taille_id, quantite, prix_unitaire, id]);
 
         return result;
+
     },
 
     /**
      * Suppression
      */
     delete: async (id) => {
+
         const [result] = await db.execute(`
             DELETE FROM commande_items WHERE id = ?
         `, [id]);
 
         return result;
+
     }
+    
 };
 
 module.exports = commandeItemModel;

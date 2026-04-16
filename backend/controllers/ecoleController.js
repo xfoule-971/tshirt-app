@@ -11,7 +11,9 @@ const ecoleController = {
             res.json(ecoles);
 
         } catch (err) {
+
             res.status(500).json({ message: err.message });
+            
         }
 
     }

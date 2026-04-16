@@ -11,7 +11,9 @@ const commandeService = {
         const { client, items } = data;
 
         if (!client || !items || items.length === 0) {
+
             throw new Error("Données client ou articles manquantes");
+
         }
 
         /**
@@ -31,9 +33,11 @@ const commandeService = {
              * =========================
              */
             const client_id = await clientService.findOrCreate({
+
                 nom: client.nom,
                 email: client.email,
                 telephone: client.telephone
+
             });
 
             let total = 0;
@@ -45,8 +49,11 @@ const commandeService = {
              */
             for (let item of items) {
 
+
                 if (!item.quantite || item.quantite <= 0) {
+
                     throw new Error("Quantité invalide");
+
                 }
 
                 // PRODUIT
@@ -56,7 +63,9 @@ const commandeService = {
                 );
 
                 if (produitRows.length === 0) {
+
                     throw new Error(`Produit introuvable ou inactif (ID ${item.produit_id})`);
+                
                 }
 
                 // TAILLE
@@ -66,7 +75,9 @@ const commandeService = {
                 );
 
                 if (tailleRows.length === 0) {
+
                     throw new Error(`Taille introuvable (ID ${item.taille_id})`);
+                
                 }
 
                 const prixUnitaire =
@@ -75,6 +86,7 @@ const commandeService = {
 
                 item.prix_unitaire = prixUnitaire;
                 total += prixUnitaire * item.quantite;
+                
             }
 
             /**
@@ -83,9 +95,11 @@ const commandeService = {
              * =========================
              */
             const commandeId = await commandeModel.insert({
+
                 client_id,
                 total,
                 statut: "en_attente"
+            
             });
 
             /**
@@ -96,12 +110,14 @@ const commandeService = {
             for (let item of items) {
 
                 await commandeItemModel.insert({
+
                     commande_id: commandeId,
                     produit_id: item.produit_id,
                     logo_id: item.logo_id || null,
                     taille_id: item.taille_id,
                     quantite: item.quantite,
                     prix_unitaire: item.prix_unitaire
+                
                 });
 
             }
@@ -125,8 +141,10 @@ const commandeService = {
             );
 
             return {
+
                 commandeId,
                 total
+            
             };
 
         } catch (error) {
@@ -140,7 +158,9 @@ const commandeService = {
             connection.release();
 
         }
+
     }
+    
 };
 
 module.exports = commandeService;

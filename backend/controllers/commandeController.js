@@ -12,14 +12,18 @@ const commandeController = {
             const result = await commandeService.create(req.body);
 
             res.status(201).json({
+
                 message: "Commande créée",
                 ...result
+
             });
 
         } catch (err) {
 
             res.status(400).json({
+
                 message: err.message
+                
             });
 
         }

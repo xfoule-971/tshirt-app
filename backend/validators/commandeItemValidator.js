@@ -1,6 +1,7 @@
 const { body } = require("express-validator");
 
 const commandeItemValidator = [
+
     body("produit_id")
         .isInt().withMessage("Produit invalide"),
 
@@ -13,6 +14,7 @@ const commandeItemValidator = [
     body("quantite")
         .isInt({ min: 1 })
         .withMessage("Quantité minimum = 1")
+        
 ];
 
 module.exports = commandeItemValidator;

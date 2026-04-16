@@ -17,32 +17,43 @@ const handleValidation = require("../middlewares/handleValidation");
 // =========================
 //  PRODUITS
 // =========================
-
-router.get("/produits", produitController.getAll);
+router.get(
+    "/produits", 
+    produitController.getAll
+);
 
 // =========================
 //  ECOLES
 // =========================
-
-router.get("/ecoles", ecoleController.getAll);
+router.get(
+    "/ecoles", 
+    ecoleController.getAll
+);
 
 // =========================
 //  LOGOS
 // =========================
+router.get(
+    "/logos", 
+    logoController.getAll
+);
 
-router.get("/logos", logoController.getAll);
-router.get("/logos/:ecole_id", logoController.getByEcole);
+router.get(
+    "/logos/:ecole_id", 
+    logoController.getByEcole
+);
 
 // =========================
 //  TAILLES
 // =========================
-
-router.get("/tailles", tailleController.getAll);
+router.get(
+    "/tailles", 
+    tailleController.getAll
+);
 
 // =========================
 //  COMMANDE CLIENT
 // =========================
-
 router.post(
     "/commandes",
     commandeCreateValidator,

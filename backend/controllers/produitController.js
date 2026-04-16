@@ -11,7 +11,9 @@ const produitController = {
             res.json(produits);
 
         } catch (err) {
+
             res.status(500).json({ message: err.message });
+            
         }
 
     }

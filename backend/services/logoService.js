@@ -16,6 +16,7 @@ const logoService = {
         const logos = await logoModel.getByEcole(ecole_id);
 
         return logos;
+        
     }
 
 };

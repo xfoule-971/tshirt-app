@@ -1,6 +1,7 @@
 const { body } = require("express-validator");
 
 const baseRules = [
+    
     body("nom")
         .notEmpty().withMessage("Nom requis"),
 
@@ -9,6 +10,7 @@ const baseRules = [
 
     body("ecole_id")
         .isInt().withMessage("Ecole invalide")
+
 ];
 
 const create = [

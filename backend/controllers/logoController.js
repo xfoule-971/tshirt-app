@@ -26,7 +26,9 @@ const logoController = {
             res.json(logos);
 
         } catch (err) {
+
             res.status(500).json({ message: err.message });
+            
         }
 
     }

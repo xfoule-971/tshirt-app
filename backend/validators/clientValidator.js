@@ -36,12 +36,15 @@ const baseRules = [
     body("pays")
         .optional()
         .isIn(["FR", "GP"]).withMessage("Pays invalide (FR ou GP)")
+
 ];
 
 const create = [...baseRules];
 const update = [...baseRules];
 
 module.exports = {
+
     create,
     update
+    
 };

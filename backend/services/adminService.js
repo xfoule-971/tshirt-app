@@ -6,7 +6,6 @@ const adminService = {
     // =========================
     //  PRODUITS
     // =========================
-
     createProduit: async ({ nom, prix_base, image }) => {
 
         if (!nom || prix_base === undefined || prix_base === null) {
@@ -55,7 +54,6 @@ const adminService = {
     // =========================
     //  ECOLES
     // =========================
-
     createEcole: async ({ nom }) => {
 
         if (!nom) throw new Error("Nom requis");
@@ -95,7 +93,6 @@ const adminService = {
     // =========================
     //  LOGOS
     // =========================
-
     createLogo: async ({ nom, image, ecole_id }) => {
 
         if (!nom || !ecole_id) {
@@ -138,11 +135,12 @@ const adminService = {
     // =========================
     //  TAILLES
     // =========================
-
     createTaille: async ({ nom, prix_supplement }) => {
 
         if (!nom || prix_supplement === undefined) {
+
             throw new Error("Données taille invalides");
+
         }
 
         const [result] = await db.execute(`
@@ -164,7 +162,9 @@ const adminService = {
         `, [nom, prix_supplement, id]);
 
         if (result.affectedRows === 0) {
+
             throw new Error("Taille introuvable");
+
         }
 
         return result;
@@ -178,16 +178,18 @@ const adminService = {
         );
 
         if (result.affectedRows === 0) {
+
             throw new Error("Taille introuvable");
+
         }
 
         return result;
+
     },
 
     // =========================
     //  COMMANDES
     // =========================
-
     getAllCommandes: async () => {
 
         const [rows] = await db.execute(`
@@ -221,6 +223,7 @@ const adminService = {
         `);
 
         return rows;
+
     },
 
     updateCommandeStatut: async (id, statut) => {
@@ -237,7 +240,9 @@ const adminService = {
         );
 
         if (result.affectedRows === 0) {
+
             throw new Error("Commande introuvable");
+
         }
 
         // SMS si commande prête
@@ -259,22 +264,19 @@ const adminService = {
                     `Bonjour ${nom}, votre commande #${id} est prête !`,
                     pays || "FR"
                 );
+
             }
+
         }
 
         return true;
     },
 
-        /**
-     * =========================
-     * DELETE COMMANDE
-     * =========================
-     */
+    // =========================
+    //  DELETE
+    // =========================
     deleteCommande: async (id) => {
 
-        // =========================
-        // 1. Suppression des items liés
-        // =========================
         await db.execute(
             "DELETE FROM commande_items WHERE commande_id = ?",
             [id]
@@ -290,7 +292,9 @@ const adminService = {
 
         // Si aucune ligne supprimée → erreur
         if (result.affectedRows === 0) {
+
             throw new Error("Commande introuvable");
+            
         }
 
         return true;

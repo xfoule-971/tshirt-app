@@ -20,6 +20,7 @@ const itemRules = [
 
     body("items.*.quantite")
         .isInt({ min: 1 }).withMessage("Quantité invalide")
+
 ];
 
 /**
@@ -41,6 +42,7 @@ const clientRules = [
     body("client.email")
         .optional()
         .isEmail().withMessage("Email invalide")
+
 ];
 
 /**
@@ -65,9 +67,12 @@ const update = [
         .optional()
         .isIn(["en_attente", "en_preparation", "pret", "livre"])
         .withMessage("Statut invalide")
+
 ];
 
 module.exports = {
+
     create,
     update
+    
 };
