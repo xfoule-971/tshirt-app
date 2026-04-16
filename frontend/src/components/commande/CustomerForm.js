@@ -45,7 +45,9 @@ const CustomerForm = ({ client, setClient }) => {
             </select>
 
         </div>
+
     );
+    
 };
 
 export default CustomerForm;

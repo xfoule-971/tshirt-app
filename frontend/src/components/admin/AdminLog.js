@@ -48,6 +48,7 @@ const AdminLog = () => {
     };
 
     return (
+
         <div className="container col-12 col-md-4 text-center my-5 p-4">
 
             <form onSubmit={handleLogin}>
@@ -75,8 +76,11 @@ const AdminLog = () => {
                 </button>
 
             </form>
+
         </div>
+
     );
+    
 };
 
 export default AdminLog;

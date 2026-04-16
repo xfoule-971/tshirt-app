@@ -49,12 +49,14 @@ const AdminHeroCard = ({ titre1, titre2, showDashboardLink = true, showButtonLin
 
                     {/* Bouton de déconnexion */}
                     {showButtonLink &&(
+
                         <button 
                         onClick={handleLogout} 
                         className="btn btn-danger survol-btn"
                     >
                         Déconnexion
                     </button>
+                    
                     )}
                     
                 </div>

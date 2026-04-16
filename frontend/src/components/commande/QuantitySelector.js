@@ -1,6 +1,6 @@
 const QuantitySelector = ({ quantite, setQuantite }) => (
 
-    <>
+    <div>
         <h3 className="fs-5">Quantité</h3>
 
         <input
@@ -11,7 +11,8 @@ const QuantitySelector = ({ quantite, setQuantite }) => (
             className="form-control mb-4"
             style={{ width: "100px" }}
         />
-    </>
+
+    </div>
 );
 
 export default QuantitySelector;
